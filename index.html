@@ -300,7 +300,7 @@
 .v3335-wash-note b{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;line-height:1.5}
 .v3335-note-hint{font-size:11px;color:#8a6600;font-weight:650;line-height:1.3}
 .v3335-advance-note{display:block;margin-top:6px;padding:7px 9px;border-left:3px solid #e7c21b;background:#fff9df;color:#3f4550;border-radius:5px;line-height:1.45;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:340px}
-/* v4.0.3 — show private saved transaction notes without adding table columns. */
+/* v4.1.0 — show private saved transaction notes without adding table columns. */
 .v3336-history-note{display:block;max-width:340px;min-width:0;margin-top:6px;padding:6px 9px;border-left:3px solid #e8bf27;border-radius:5px;background:#fff9e5;color:#3b4350;font-size:12px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 .v3336-history-note strong{font-weight:700;color:#495264}
 </style>
@@ -4056,9 +4056,28 @@ SPDX-License-Identifier: Apache-2.0
  * limitations under the License.
  */(function(){ba(`${we}_lite`),Ee(new J("firestore/lite",(e,{instanceIdentifier:t,options:r})=>{let i=e.getProvider("app").getImmediate(),s=new Ue(new Qn(e.getProvider("auth-internal")),new Zn(i,e.getProvider("app-check-internal")),Pa(i,t),i);return r&&s._setSettings(r),s},"PUBLIC").setMultipleInstances(!0)),te("firestore-lite",ac,""),te("firestore-lite",ac,"esm2020")})();return gc(nd);})();
 
-</script><body class="wait34">
+</script><style>
+#notice410,.choice410{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#notice410{padding:11px 14px;border-radius:15px;background:#fff9de;border:1px solid #f3d870;margin-bottom:14px;font-size:14px;color:#25200e}
+#notice410 small,.choice410 small,.choice410 strong{display:block;margin-top:4px}
+#notice410 small,.choice410 small{font-size:12px}
+#notice410 .btn{min-height:38px;padding:7px 13px;color:white;background:#182131;border:0}
+#notice410.warn410,.plan410 .warn410{background:#fff0e6;color:#86340c;border-color:#efb389}
+.plan410{max-width:650px;margin:0 auto 18px;overflow-wrap:anywhere;padding:18px}
+.plan410 p{line-height:1.55;font-size:14px;margin:14px 0}
+.plan410 .warn410{padding:12px;border-radius:12px}
+.plan410 h3{margin:24px 0 8px}
+.planhead410{background:#172132;color:#fff;padding:18px;border-radius:14px;font-size:13px}
+.planhead410 h2{color:white;font-size:21px;margin:8px 0}
+.planhead410 small{color:#ffda3a;font-weight:800;letter-spacing:1px}
+.choice410{padding:14px;border:1px solid #dce1e9;border-radius:14px;margin-top:10px}
+.choice410 strong{font-size:22px}.choice410 small{color:#17674d;font-weight:700}
+.choice410 .btn{padding:10px 14px}.choice410 .btn:disabled{opacity:.65}
+@media print{#notice410,.plan410{display:none}}
+</style>
+<body class="wait34">
 <div class="app">
-<aside class="sidebar"><div class="brand"><div class="brand-mark" id="v3332BrandMark">W</div><div class="brand-name" id="v3331BusinessSide">Washing Center</div></div><div><div class="small-label">OPERATIONS</div><nav class="nav-group" id="sideNav"></nav></div><div class="side-bottom">WashHisab · 4.0.3</div></aside>
+<aside class="sidebar"><div class="brand"><div class="brand-mark" id="v3332BrandMark">W</div><div class="brand-name" id="v3331BusinessSide">Washing Center</div></div><div><div class="small-label">OPERATIONS</div><nav class="nav-group" id="sideNav"></nav></div><div class="side-bottom">WashHisab · 4.1.0</div></aside>
 <section class="workspace"><header class="topbar"><div><div class="top-title" id="v3331BusinessHeader">Washing <span style="color:#d52c25">Center</span></div><div class="top-sub"><div id="bar4" role="status"><i></i><span></span></div></div></div><div class="top-actions"><button class="btn" id="exit402" data-demo402="exit">Exit Demo</button><button class="btn btn-primary" data-nav="wash">＋ New Wash</button><button class="btn mobile-only" data-action="more">☰</button></div></header><main class="main" id="view"></main></section>
 </div><nav class="mobile-nav" id="mobileNav"></nav><div id="modalRoot"></div><div id="toastRoot"></div><div id="receiptPrint" class="receipt"></div><div id="v338ModeBanner" aria-live="polite"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -5500,7 +5519,7 @@ function updateCustomIncentivePreview(){if(!draft||draft.category!=='custom')ret
 
 // v3.3.31: Owner-editable display name, stored only in existing app settings.
 // Identity and Drive filenames remain stable for backward-compatible syncing.
-const V3331_APP_VERSION='v4.0.3';
+const V3331_APP_VERSION='v4.1.0';
 const V3331_DEFAULT_BUSINESS_NAME='Washing Center';
 function v3331BusinessName(){
  const value=db?.settings?.businessName;
@@ -6144,14 +6163,14 @@ async function confirmLocalRestore(){
  }catch(e){toast('Restore failed; existing records were not replaced.');console.error(e);}
 }
 
-function persist(){v339TrackClosingDrifts();if(TEST_MODE)return;if(OWNER4){if(opened4)schedule4();return}const snapshot=JSON.parse(JSON.stringify(db));if(NATIVE_STORAGE){try{if(!NATIVE_STORAGE.save(JSON.stringify(snapshot)))toast('Save failed: export a backup.');}catch(e){toast('Save failed: export a backup.');}if(bootDone&&!suppressCloudSync)scheduleCloudSync();return;}try{localStorage.setItem(KEY,JSON.stringify(snapshot));}catch(e){}if(storageReady){writeQueue=writeQueue.catch(()=>{}).then(()=>putDbState(snapshot)).catch(e=>{storageReady=false;document.body.dataset.storage='fallback';toast('Database save failed. Export a backup now.');console.error(e);});}else if(bootDone){toast('Phone database unavailable. Back up your records.');}if(bootDone&&!suppressCloudSync)scheduleCloudSync();}
+function persist(){if(!permitted410()){if(lastGood410)db=JSON.parse(lastGood410);queueMicrotask(()=>nav('subscription'));return}v339TrackClosingDrifts();if(TEST_MODE)return;if(OWNER4){if(opened4)schedule4();return}const snapshot=JSON.parse(JSON.stringify(db));if(NATIVE_STORAGE){try{if(!NATIVE_STORAGE.save(JSON.stringify(snapshot)))toast('Save failed: export a backup.');}catch(e){toast('Save failed: export a backup.');}if(bootDone&&!suppressCloudSync)scheduleCloudSync();return;}try{localStorage.setItem(KEY,JSON.stringify(snapshot));}catch(e){}if(storageReady){writeQueue=writeQueue.catch(()=>{}).then(()=>putDbState(snapshot)).catch(e=>{storageReady=false;document.body.dataset.storage='fallback';toast('Database save failed. Export a backup now.');console.error(e);});}else if(bootDone){toast('Phone database unavailable. Back up your records.');}if(bootDone&&!suppressCloudSync)scheduleCloudSync();}
 
 function toast(s){if(hi34)s=dict34.get(s)||s;$('#toastRoot').innerHTML=`<div class="toast">${esc(s)}</div>`;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toastRoot').innerHTML='',3900);}
 function attendanceStatus(employeeId,date){return String(db.attendance?.[date]?.[employeeId]||'Not Marked');}
 function isAssignmentAllowed(e,date){return !!e?.active && v3334AttendanceAllowed(attendanceStatus(e.id,date));}
 function assignedEarlier(e,date,recordId){if(!recordId)return false;const r=db.records.find(r=>r.id===recordId);return !!r&&r.date===date&&(r.staff||[]).includes(e.id);}
 function newDraft(){const date=dateLocal();return{paymentDate:date,customerName:'',carNo:'',noRegistration:false,existingVehicleId:'',vehicleDescription:'',category:'small',vehicleType:'',customIncentiveMode:'equal',customIncentiveEqual:'0',customIncentives:{},incentiveManualEnabled:false,incentiveManualRate:'0',includeInCarIncentiveCount:false,service:'Complete Car Wash',price:String(v3322DefaultPrice('small')),extra:'0',discount:'0',stage:'Completed',membershipId:'',method:'Cash',status:'Paid',staff:db.employees.filter(e=>isAssignmentAllowed(e,date)&&!['Absent','Paid Leave'].includes(attendanceStatus(e.id,date))).map(e=>e.id),phone:'',notes:'',date,time:timeLocal(),id:null};}
-function nav(v){if(!opened4||!session401())return;$('#modalRoot').innerHTML='';view=v;formError='';if(v==='wash'&&!draft)draft=newDraft();render();window.scrollTo({top:0,behavior:'instant'});}
+function nav(v){if(!opened4||!session401())return;if(v==='wash'&&!permitted410())v='subscription';$('#modalRoot').innerHTML='';view=v;formError='';if(v==='wash'&&!draft)draft=newDraft();render();window.scrollTo({top:0,behavior:'instant'});}
 function navButtons(){return NAV.map(([id,icon,label])=>`<button class="nav-button ${view===id?'active':''}" data-nav="${id}"><span class="nav-icon">${icon}</span>${esc(label)}</button>`).join('')+menu402();}
 function mobileButtons(){return [['dashboard','▦','Home'],['wash','＋','New Wash'],['records','▤','Records'],['employees','♙','Staff'],['payroll','₹','Salary']].map(([id,icon,label])=>`<button class="mobile-tab ${view===id?'active':''}" data-nav="${id}"><span>${icon}</span><span>${label}</span></button>`).join('');}
 const heading=(title,description,actions='')=>`<div class="page-heading"><div><h1>${title}</h1><p>${description}</p></div>${actions?`<div class="heading-actions">${actions}</div>`:''}</div>`;
@@ -7266,7 +7285,7 @@ async function resetReceiptCounterSafely(){
  }catch(err){cloudCfg.receiptResetPendingReview=oldReview;cloudConfigSave();console.error('Reset receipt failed:',err);toast('Reset cancelled safely: '+String(err.message||err));}
  finally{resetReceiptBusy=false;}
 }
-function settings(){let out=entry4()+demoPanel402()+profile34()+tools34()+v3333WorkerDefaultsPanel()+v3334RulesPanel()+v3322PricePanel()+(OWNER4?'':settingsLegacy()+receiptResetPanel())+v3318StartPanel()+v3316ServicePanel();const safety=`<div class="tip"><b>v3.2 Backup Protection:</b> Full JSON and Google Drive now include Expenses, Closing, Inventory, Memberships, Salary Advances, Activity Log and Business Settings. Keep older backup copies. Automatic Drive sync runs only while the app is open and Google sign-in is active.</div>`;if(OWNER4)return out+v3331AboutPanel();return out+v3section('Privacy, Security & App Updates',`<div class="v3-form"><div class="v3-field"><label>Set / change App PIN (4–8 digits)</label><input id="v3PIN" type="password" minlength="4" maxlength="8" inputmode="numeric" placeholder="Enter new PIN"></div><div class="v3-field"><label for="repeat34">Confirm PIN</label><input id="repeat34" type="password" maxlength="8" inputmode="numeric"></div><button class="btn btn-primary" data-v3="set-pin">Set PIN Lock</button><button class="btn" data-v3="remove-pin">Remove PIN</button><button class="btn" data-v3="lock-now">Lock Now</button></div><p class="faq">PIN is a local screen lock to discourage casual access, not encryption. Anyone with access to browser storage or full JSON backup may still read business data. Do not store highly sensitive information in the app.</p><p class="faq">Camera/Gallery plate reading is experimental; manual review required. GitHub Pages updates replace app code, not Google Drive backup records.</p>${safety}`)+v3331AboutPanel();}
+function settings(){if(!permitted410())return entry4()+demoPanel402()+tools34();let out=entry4()+demoPanel402()+profile34()+tools34()+v3333WorkerDefaultsPanel()+v3334RulesPanel()+v3322PricePanel()+(OWNER4?'':settingsLegacy()+receiptResetPanel())+v3318StartPanel()+v3316ServicePanel();const safety=`<div class="tip"><b>v3.2 Backup Protection:</b> Full JSON and Google Drive now include Expenses, Closing, Inventory, Memberships, Salary Advances, Activity Log and Business Settings. Keep older backup copies. Automatic Drive sync runs only while the app is open and Google sign-in is active.</div>`;if(OWNER4)return out+v3331AboutPanel();return out+v3section('Privacy, Security & App Updates',`<div class="v3-form"><div class="v3-field"><label>Set / change App PIN (4–8 digits)</label><input id="v3PIN" type="password" minlength="4" maxlength="8" inputmode="numeric" placeholder="Enter new PIN"></div><div class="v3-field"><label for="repeat34">Confirm PIN</label><input id="repeat34" type="password" maxlength="8" inputmode="numeric"></div><button class="btn btn-primary" data-v3="set-pin">Set PIN Lock</button><button class="btn" data-v3="remove-pin">Remove PIN</button><button class="btn" data-v3="lock-now">Lock Now</button></div><p class="faq">PIN is a local screen lock to discourage casual access, not encryption. Anyone with access to browser storage or full JSON backup may still read business data. Do not store highly sensitive information in the app.</p><p class="faq">Camera/Gallery plate reading is experimental; manual review required. GitHub Pages updates replace app code, not Google Drive backup records.</p>${safety}`)+v3331AboutPanel();}
 function business(){return profile34()+businessLegacy()+v3322PricePanel()+v3section('Operating Cost Reference',`<form id="v3UnitCosts" class="v3-form">${v3field('Water used per wash (litres)','waterL','number',true,db.settings.waterL||60,'min="0" step="0.1"')}${v3field('Water cost per 1,000 L (₹)','waterCost','number',true,db.settings.waterCost||80,'min="0" step="0.01"')}${v3field('Power consumed per wash (kWh)','powerKwh','number',true,db.settings.powerKwh||1,'min="0" step="0.01"')}${v3field('Electricity cost per kWh (₹)','powerRate','number',true,db.settings.powerRate||9,'min="0" step="0.01"')}<button class="btn btn-primary" type="submit">Save Cost Reference</button></form><p class="faq">Indicative utility cost per wash = ${money(v3num(db.settings.waterL||60)*v3num(db.settings.waterCost||80)/1000+v3num(db.settings.powerKwh||1)*v3num(db.settings.powerRate||9))}. These are estimates, NOT actual expenses; record real paid electricity/water bills in Expenses to avoid double counting.</p>`);}
 function confirmDelete(id){const r=db.records.find(x=>x.id===id);if(!r)return;if((db.washPayments||[]).some(p=>p.washId===id))return toast('This receipt has payment history. Reverse payments/refunds before deleting the wash.');if(!v339CheckClosed([r.date],'Delete wash'))return;if(!incentiveRecordChangeAllowed(db.records.filter(x=>x.id!==id))){toast('Delete blocked: already-paid incentives would exceed earned balance. Reverse mistaken payments first.');return;}const member=r.membershipId?db.memberships.find(m=>m.id===r.membershipId):null;if(!member){if(!r.loyaltyClaim)return confirmDeleteLegacy(id);if(!confirm('Delete this wash and restore its loyalty reward availability?'))return;db.loyaltyClaims=db.loyaltyClaims.filter(x=>x.recordId!==id);db.records=db.records.filter(x=>x.id!==id);v3log('Loyalty wash deleted',r.carNo);v3sync();render();return;}if(!confirm(`Delete receipt #${r.receiptNo}? This will restore one redeemed wash to membership ${member.plan}.`))return;member.remaining=Math.min(member.washes,member.remaining+1);member.redeemed=(member.redeemed||[]).filter(x=>x.recordId!==r.id);db.records=db.records.filter(x=>x.id!==id);v3log('Membership wash deleted',r.carNo+' #'+r.receiptNo);v3sync();render();toast('Record removed and prepaid wash credited back.');}
 function v3SavePayrollAdvance(form){
@@ -7367,7 +7386,7 @@ printReceipt=function(id){v3OldReceipt(id);const r=db.records.find(x=>x.id===id)
 // Data-loaded PIN protection starts only after IndexedDB boot, preserving local storage migration.
 
 
-function render(){if(!opened4||!session401())return;v3331UpdateChrome();if(view==='wash'){document.querySelectorAll('details[data-v3330-optional]').forEach(el=>{v3330OptionalOpen[el.dataset.v3330Optional]=el.open;});}if(view==='records'){document.querySelectorAll('[data-v3327-report]').forEach(d=>{v3327OpenReports[d.dataset.v3327Report]=d.open;});}const v3326ExistingConfig=document.getElementById('v3326-incentive-config');if(v3326ExistingConfig)v3326ConfigOpen=v3326ExistingConfig.open;v338RenderModeChrome();updateCloudBadge();const navFn={dashboard,wash,records,customers,closing,finance,employees,attendance,payroll,inventory,marketing,operations,reports,business,settings};$('#sideNav').innerHTML=navButtons();$('#mobileNav').innerHTML=mobileButtons();$('#view').innerHTML=(view==='dashboard'?guidePanel35()+reminder35():'')+(demo34?'<div class="panel tools34"><b>'+t34('Demo · Oct–Nov 2026','डेमो · अक्टूबर–नवंबर 2026')+'</b> · <a href="?">'+t34('Exit demo','डेमो बंद करें')+'</a></div>':'')+(navFn[view]||dashboard)();if(view==='settings')updateBackupHealth();translate34();bar4();}
+function render(){if(!opened4||!session401())return;v3331UpdateChrome();if(view==='wash'){document.querySelectorAll('details[data-v3330-optional]').forEach(el=>{v3330OptionalOpen[el.dataset.v3330Optional]=el.open;});}if(view==='records'){document.querySelectorAll('[data-v3327-report]').forEach(d=>{v3327OpenReports[d.dataset.v3327Report]=d.open;});}const v3326ExistingConfig=document.getElementById('v3326-incentive-config');if(v3326ExistingConfig)v3326ConfigOpen=v3326ExistingConfig.open;v338RenderModeChrome();updateCloudBadge();const navFn={subscription:subscription410,dashboard,wash,records,customers,closing,finance,employees,attendance,payroll,inventory,marketing,operations,reports,business,settings};$('#sideNav').innerHTML=navButtons();$('#mobileNav').innerHTML=mobileButtons();$('#view').innerHTML=(view!=='subscription'&&(!permitted410()||['dashboard','settings'].includes(view))?banner410():'')+(view==='dashboard'&&permitted410()?guidePanel35()+reminder35():'')+(demo34?'<div class="panel tools34"><b>'+t34('Demo · Oct–Nov 2026','डेमो · अक्टूबर–नवंबर 2026')+'</b> · <a href="?">'+t34('Exit demo','डेमो बंद करें')+'</a></div>':'')+(navFn[view]||dashboard)();if(view==='settings')updateBackupHealth();translate34();bar4();restrict410();}
 function validation(){const no=draft.noRegistration?(draft.existingVehicleId||v312NextVehicleId()):draft.carNo.replace(/\s+/g,'').toUpperCase();if(draft.noRegistration){if(!v312IsId(no))return'Invalid Vehicle ID. Select a saved vehicle or create a new one.';if(String(draft.vehicleDescription||'').length>120)return'Vehicle description is too long.';if(draft.existingVehicleId&&!v312Registry().some(v=>v.id===draft.existingVehicleId)&&!draft.id)return'Previous Vehicle ID not found. Register this as a new vehicle instead.';}else{if(!no)return'Please enter vehicle registration number or fleet ID.';if(!(draft.category==='custom'?/^[A-Z0-9-]{4,20}$/.test(no):(/^[A-Z]{2}\d{1,2}[A-Z]{1,3}\d{1,4}$/.test(no)||/^\d{2}BH\d{4}[A-Z]{1,2}$/.test(no))))return'Check vehicle number. Example: UP15 AB 1234; custom fleet ID: 4–20 characters.';if(v312IsId(no))return'RWC-V IDs are reserved for unregistered vehicles. Tick No Registration Number instead.';}if(draft.category==='custom'){
  if(!CUSTOM_VEHICLE_TYPES.includes(draft.vehicleType))return'Please select a custom vehicle type.';
  if(!CUSTOM_SERVICES.includes(draft.service)&&!draft.id)return'Please select a custom vehicle service.';
@@ -7763,7 +7782,7 @@ const dialog34=document.createElement('dialog');dialog34.id='start34';document.b
 let step34='',temp34='';
 function show34(step){
  step34=step;temp34=logo34();let s=db.settings;
- dialog34.innerHTML='<div class="hero34"><img alt="" src="'+icon34+'"><div><b>WashHisab</b><small>RADHIKA DIGITAL APPS · 4.0.3</small></div></div><div class="box34">'+(step==='welcome'?
+ dialog34.innerHTML='<div class="hero34"><img alt="" src="'+icon34+'"><div><b>WashHisab</b><small>RADHIKA DIGITAL APPS · 4.1.0</small></div></div><div class="box34">'+(step==='welcome'?
  `<label>Language / भाषा ${language34()}</label><h2>${t34('Welcome','आपका स्वागत है')}</h2><p>${t34('Track every wash, daily collection and staff payout in one place.','हर वॉश, दिन की कमाई और कर्मचारियों के भुगतान का हिसाब एक जगह रखें।')}</p>
  <button class="btn btn-primary" data-do34="setup">${t34('Set up my center →','अपना सेंटर सेट करें →')}</button>
  <a class="btn" href="?mode=demo">${t34('Try with sample records','सैंपल रिकॉर्ड से डेमो देखें')}</a>
@@ -7804,8 +7823,8 @@ function write35(k,v){try{localStorage.setItem(KEY+'_'+k,v);return true}catch{to
 let guide35=TEST_MODE?'':read35('guide'),support34=read35('support').replace(/\D/g,'').slice(0,15);
 function legal35(){return `<div class="legal35"><details><summary>${t34('Privacy policy','गोपनीयता नीति')}</summary>
 <p>${t34('Google sign-in is required. A verified session and an account-specific copy are kept on this device so you can reopen offline. Records sync to Cloud Firestore in the WashHisab Firebase project. Project administrators can access the data. Sign out on shared devices. Pending edits remain on this device until synced. Contact the administrator for deletion.','Google लॉगिन ज़रूरी है। ऑफलाइन काम के लिए इस डिवाइस पर सत्र और खाते के रिकॉर्ड रहते हैं। डेटा WashHisab के Cloud Firestore में सिंक होता है। प्रोजेक्ट व्यवस्थापक डेटा देख सकते हैं। साझा फोन पर लॉग आउट करें। सिंक बाकी होने पर बदलाव इसी फोन पर रहते हैं। डेटा हटाने के लिए व्यवस्थापक से संपर्क करें।')}</p>
-<p>${t34('WashHisab by Radhika Digital Apps · v4.0.3. Your center controls the records entered here. Names, phone numbers, vehicle IDs, addresses and notes help manage services. Payments, attendance and wages are used for reports and staff accounts. Only enter details needed for these tasks.','WashHisab · Radhika Digital Apps · v4.0.3। सेंटर अपने रिकॉर्ड संभालता है। नाम, फोन, पता, गाड़ी नंबर और नोट्स का इस्तेमाल सेवाओं के लिए होता है। भुगतान, हाज़िरी और वेतन से रिपोर्ट और कर्मचारी हिसाब बनते हैं। ज़रूरी जानकारी ही दर्ज करें।')}</p>
-<p>${t34('Protect exported backups. Clearing browser data can erase pending changes. WhatsApp receives text when opening a sharing link. The camera or gallery is used for plate entry when selected.','बैकअप सुरक्षित रखें। ब्राउज़र डेटा हटाने से बिना सिंक के बदलाव मिट सकते हैं। शेयर लिंक खोलने पर WhatsApp को संदेश मिलता है। गाड़ी नंबर के लिए चुनी फोटो इस्तेमाल होती है।')}</p>
+<p>${t34('WashHisab by Radhika Digital Apps · v4.1.0. Your center controls the records entered here. Names, phone numbers, vehicle IDs, addresses and notes help manage services. Payments, attendance and wages are used for reports and staff accounts. Only enter details needed for these tasks.','WashHisab · Radhika Digital Apps · v4.1.0। सेंटर अपने रिकॉर्ड संभालता है। नाम, फोन, पता, गाड़ी नंबर और नोट्स का इस्तेमाल सेवाओं के लिए होता है। भुगतान, हाज़िरी और वेतन से रिपोर्ट और कर्मचारी हिसाब बनते हैं। ज़रूरी जानकारी ही दर्ज करें।')}</p>
+<p>${t34('WashHisab stores your trial and plan dates with your account. A plan request sends your email and selection to the project owner. After expiry you can view and back up records.','WashHisab आपके खाते में ट्रायल और प्लान की तारीखें सेव करता है। प्लान की रिक्वेस्ट पर ईमेल और चुना हुआ प्लान मालिक को मिलता है। अवधि के बाद रिकॉर्ड देखना और बैकअप लेना जारी रहेगा।')}</p><p>${t34('Protect exported backups. Clearing browser data can erase pending changes. WhatsApp receives text when opening a sharing link. The camera or gallery is used for plate entry when selected.','बैकअप सुरक्षित रखें। ब्राउज़र डेटा हटाने से बिना सिंक के बदलाव मिट सकते हैं। शेयर लिंक खोलने पर WhatsApp को संदेश मिलता है। गाड़ी नंबर के लिए चुनी फोटो इस्तेमाल होती है।')}</p>
 <p>${t34('Ask the center owner for access, corrections, deletion or to withdraw permission. For app questions use Settings → Help.','रिकॉर्ड देखने, सुधारने, हटाने या अनुमति वापस लेने के लिए सेंटर मालिक से संपर्क करें। ऐप संबंधी सवाल के लिए सेटिंग्स में सहायता खोलें।')}</p></details>
 <details><summary>${t34('Terms & conditions','नियम और शर्तें')}</summary><p>${t34('Use WashHisab only for authorized business records. Explain data use and obtain necessary permissions. Protect your device and keep regular backups. Verify entries, wage rules, reports and balances before settling payments. Recording a payment does not transfer funds. Demo records are fictional. External services have their own terms. Contact support for problems.','केवल अधिकृत व्यावसायिक रिकॉर्ड रखें। डेटा का उपयोग समझाएँ और ज़रूरी अनुमति लें। डिवाइस सुरक्षित रखें और नियमित बैकअप लें। भुगतान से पहले एंट्री, वेतन नियम, रिपोर्ट और बकाया जाँचें। भुगतान दर्ज करने से पैसे ट्रांसफर नहीं होते। डेमो काल्पनिक है। अन्य सेवाओं की अपनी शर्तें हैं। समस्या पर सहायता लें।')}</p></details></div>`}
 function pref35(){const days=read35('days','7');return `<details><summary>${t34('Backup reminders','बैकअप रिमाइंडर')}</summary><label>${t34('Show on Home','होम पर दिखाएँ')}<select id="days35">${[1,7,30,0].map((n,i)=>'<option value="'+n+'" '+(String(n)===days?'selected':'')+'>'+t34(['Daily','Every 7 days','Every 30 days','Off'][i],['रोज़','हर 7 दिन','हर 30 दिन','बंद'][i])+'</option>').join('')}</select></label><p>${backupText35()}</p><button class="btn" data-flow="confirm">${t34('Confirm saved backup','बैकअप सेव होने की पुष्टि करें')}</button></details>
@@ -7842,7 +7861,7 @@ document.addEventListener('click',e=>{
  }
 });
 
-function tools34(){if(OWNER4)return '<section class="panel tools34"><label>Language / भाषा '+language34()+'</label>'+legal35()+'</section>';return `<section class="panel tools34"><span class="tiny34">WashHisab · 4.0.3</span>
+function tools34(){if(OWNER4)return '<section class="panel tools34"><label>Language / भाषा '+language34()+'</label>'+legal35()+'</section>';return `<section class="panel tools34"><span class="tiny34">WashHisab · 4.1.0</span>
 <label>Language / भाषा ${language34()}</label><div class="grid34">
 <button class="btn" data-do34="pin">PIN · ${db.settings.pinHash?t34('On','चालू'):t34('Off','बंद')}</button>
 <button class="btn" data-do34="backup">${t34('Backup','बैकअप')}</button><button class="btn" data-do34="about">${t34('About app','ऐप के बारे में')}</button></div>
@@ -7864,7 +7883,7 @@ document.addEventListener('click',async e=>{
  if(['send','help','copy'].includes(act)){
  const msg=act==='help'?t34('I need help with the app.','मुझे ऐप में मदद चाहिए।'):$('#note34').value.trim();
  if(!msg)return $('#note34').focus();
- let body='WashHisab v4.0.3 · '+(act==='help'?'Support':$('#kind34').value)+'\n'+msg;
+ let body='WashHisab v4.1.0 · '+(act==='help'?'Support':$('#kind34').value)+'\n'+msg;
  if(act==='copy'){try{await navigator.clipboard.writeText(body);toast(t34('Copied','कॉपी हुआ'))}catch{prompt('Copy',body)}}else window.open('https://wa.me/'+support34+'?text='+encodeURIComponent(body),'_blank','noopener,noreferrer')
  }
 });
@@ -8048,7 +8067,7 @@ Inactive|निष्क्रिय
 Left|काम छोड़ दिया
 Save Changes|बदलाव सेव करें
 Edit Wash Record|वॉश रिकॉर्ड बदलें
-WashHisab · 4.0.3|रिकॉर्ड इसी फोन पर रहते हैं। नियमित बैकअप लें।
+WashHisab · 4.1.0|रिकॉर्ड इसी फोन पर रहते हैं। नियमित बैकअप लें।
 Dashboard|डैशबोर्ड
 Home|होम
 New Wash|नया वॉश
@@ -8268,6 +8287,115 @@ new MutationObserver(()=>{if(hi34)translate34($('#modalRoot'))}).observe($('#mod
 
 const config4={"apiKey": "AIzaSyAOgERIKXqFLgcltvOWV9OAOnRaHdG-Mes", "authDomain": "washhisab-75a47.firebaseapp.com", "projectId": "washhisab-75a47", "storageBucket": "washhisab-75a47.firebasestorage.app", "messagingSenderId": "60260982223", "appId": "1:60260982223:web:604d5f2273935b130106ba"};
 let auth4,fire4,root4,user4,meta4=null,import4=null,dirty4=false,saving4=false,err4='',timer4,conflict4=false,opened4=false;
+const day410=86400000;
+let sub410=null,problem410='',busy410=null,tick410=0,baseTime410=0,locked410=true,prior410='';
+const ref410=()=>WHsdk.doc(fire4,'washSubscriptions',user4.uid);
+function now410(){return sub410?Math.max(baseTime410+performance.now()-tick410,sub410.checked+Math.max(0,Date.now()-sub410.device)):0}
+function permitted410(){return TEST_MODE||!!(sub410&&now410()<sub410.end)}
+function remaining410(){return sub410?Math.max(0,Math.ceil((sub410.end-now410())/day410)):0}
+function date410(ms){return new Date(ms).toLocaleString(hi34?'hi-IN':'en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'})}
+function name410(v){return v==='monthly'?t34('Monthly','मासिक'):t34('Yearly','वार्षिक')}
+function label410(){
+ if(!sub410)return t34('Verification needed','प्लान की जाँच बाकी');
+ if(!permitted410())return t34('Expired · View only','अवधि समाप्त · केवल देखें');
+ return (sub410.plan==='trial'?t34('Free trial','फ्री ट्रायल'):'Premium · '+name410(sub410.plan))+' · '+remaining410()+t34(remaining410()===1?' day left':' days left',' दिन शेष')
+}
+function apply410(data){
+ const start=data.trialStartedAt.toMillis(),checked=data.checkedAt.toMillis(),paid=['monthly','yearly'].includes(data.plan)?data.paidUntil?.toMillis()||0:0;
+ const trial=start+14*day410;
+ sub410={uid:user4.uid,start,checked,device:Date.now(),end:Math.max(trial,paid),plan:paid>=trial?data.plan:'trial',request:data.requestedPlan||'',requested:data.requestedAt?.toMillis()||0};
+ baseTime410=checked;tick410=performance.now();problem410=''
+}
+function restore410(cache){
+ const s=cache?.subscription;
+ if(s?.uid===user4.uid&&Number.isFinite(s.end)&&Number.isFinite(s.checked)&&Date.now()>=s.device-60000){
+ sub410=s;baseTime410=s.checked+Math.max(0,Date.now()-s.device);tick410=performance.now()
+ }
+}
+async function verify410(){
+ if(TEST_MODE||!session401())return;
+ if(busy410)return busy410;
+ busy410=(async()=>{
+ const ref=ref410();
+ try{
+ await WHsdk.runTransaction(fire4,async tx=>{
+ const snap=await tx.get(ref);
+ const ts=WHsdk.serverTimestamp();
+ if(!snap.exists())tx.set(ref,{trialStartedAt:ts,checkedAt:ts});else tx.update(ref,{checkedAt:ts})
+ });
+ const doc=await WHsdk.runTransaction(fire4,tx=>tx.get(ref));
+ if(session401())apply410(doc.data())
+ }catch(e){
+ const denied=['permission-denied','unauthenticated'].includes(String(e.code).split('/').pop());
+ if(denied)sub410=null;
+ problem410=denied?t34('Subscription access denied. Ask the owner to publish v4.1.0 Firestore rules.','प्लान की अनुमति नहीं मिली। मालिक से v4.1.0 के Firestore Rules पब्लिश करवाएँ।'):t34('Could not check the plan. Reconnect and retry.','प्लान की जाँच नहीं हुई। इंटरनेट जोड़कर फिर कोशिश करें।');
+ }finally{busy410=null}
+ })();
+ return busy410
+}
+function banner410(){
+ if(TEST_MODE)return '';
+ const warn=!permitted410()||remaining410()<=3;
+ return '<aside id="notice410" class="'+(warn?'warn410':'')+'"><div><strong>'+label410()+'</strong><small>'+(warn&&permitted410()?t34('Renew soon · ','जल्द रिन्यू करें · '):'')+(sub410?(permitted410()?t34('Ends ','समाप्ति '):t34('Ended ','समाप्त '))+date410(sub410.end):t34('Connect to check your plan','प्लान जाँचने के लिए इंटरनेट जोड़ें'))+'</small></div><button class="btn" data-nav="subscription">'+(sub410?.plan==='trial'||!permitted410()?t34('Upgrade','अपग्रेड'):t34('My plan','मेरा प्लान'))+'</button></aside>'
+}
+function subscription410(){
+ if(TEST_MODE)return demoPanel402();
+ const s=sub410;
+ return '<section class="panel plan410"><div class="planhead410"><small>WASHHISAB PREMIUM</small><h2>'+label410()+'</h2><div>'+esc(user4.email||'')+'</div></div>'+
+ (s?'<p>'+t34('Trial started','ट्रायल शुरू')+' · '+date410(s.start)+'<br>'+t34('Access ends','समाप्ति')+' · '+date410(s.end)+'</p>':'')+
+ (!permitted410()?'<p class="warn410">'+t34('View records, reports and backups. New changes and cloud uploads need an active plan.','रिकॉर्ड, रिपोर्ट और बैकअप उपलब्ध हैं। बदलाव और क्लाउड अपलोड के लिए एक्टिव प्लान चाहिए।')+'</p>':'')+
+ (problem410?'<p role="alert">'+esc(problem410)+'</p>':'')+
+ (s?.request?'<p role="status">'+t34('Request submitted','रिक्वेस्ट भेजी गई')+' · '+name410(s.request)+'<br>'+date410(s.requested)+'</p>':'')+
+ '<button class="btn" data-plan410="check">'+t34('Refresh status','स्थिति जाँचें')+'</button><h3>'+t34('Upgrade to Premium','प्रीमियम लें')+'</h3><p>'+t34('One 14-day trial per Google account. Both plans include all features. Send your email and plan choice to the owner. No charge or automatic renewal here. Activation follows payment confirmation.','एक Google खाते पर एक बार 14 दिन का ट्रायल। दोनों प्लान में सभी सुविधाएँ हैं। ईमेल और प्लान मालिक को भेजें। यहाँ भुगतान या ऑटो रिन्यू नहीं होगा। भुगतान की पुष्टि के बाद प्लान चालू होगा।')+'</p>'+
+ ['monthly','yearly'].map(k=>'<div class="choice410"><div><b>'+name410(k)+'</b><strong>'+(k==='monthly'?'₹149':'₹1,199')+'</strong>'+(k==='yearly'?'<small>'+t34('Save ₹589 a year','सालाना ₹589 की बचत')+'</small>':'')+'</div><button class="btn btn-primary" data-plan410="'+k+'" '+(!s||s.request===k?'disabled':'')+'>'+(s?.request===k?t34('Requested','भेज दिया'):t34('Request','अनुरोध'))+'</button></div>').join('')+
+ '<p id="result410" role="status"></p></section>'
+}
+async function refresh410(force=false){
+ if(TEST_MODE||!session401()||!navigator.onLine||!opened4||busy410)return;
+ const before=label410();
+ await verify410();
+ if(!session401())return;
+ if(sub410&&!problem410)remember401();
+ if(locked410===permitted410()||view==='subscription'||(view==='dashboard'&&before!==label410())){if(!permitted410())$('#modalRoot').replaceChildren();render()}
+ if(force)toast(problem410||label410());
+ if(permitted410()&&dirty4&&!saving4&&!conflict4&&!problem410)flush4()
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-plan410]');if(!b||!session401()||TEST_MODE)return;
+ if(!navigator.onLine){alert(t34('Connect to the internet first.','पहले इंटरनेट जोड़ें।'));return}
+ const k=b.dataset.plan410;
+ if(k==='check'){if(!opened4)return location.reload();return refresh410(true)}
+ if(!['monthly','yearly'].includes(k)||!sub410||!confirm(name410(k)+' · '+(k==='monthly'?'₹149':'₹1,199')+'\n'+t34('Send a plan request with your email? No payment is taken.','ईमेल के साथ रिक्वेस्ट भेजें? अभी भुगतान नहीं होगा।')+'\n'+user4.email))return;
+ b.disabled=true;
+ try{
+ const ref=ref410();
+ await WHsdk.runTransaction(fire4,async tx=>{tx.update(ref,{requestedPlan:k,requestedAt:WHsdk.serverTimestamp(),contactEmail:user4.email})});
+ sub410.request=k;sub410.requested=now410();
+ if(opened4){remember401();render()}else blockedSetup410();
+ }catch(e){b.disabled=false;alert(t34('Request not sent. Check your connection and retry after one minute.','रिक्वेस्ट नहीं गई। इंटरनेट जाँचें और एक मिनट बाद फिर कोशिश करें।'))}
+});
+function blockedSetup410(){shell4(subscription410()+'<button class="btn" data-c4="logout">Sign out</button>')}
+function restrict410(){
+ locked410=!permitted410();prior410=label410();
+ if(!locked410)return;
+ const allowed='[data-nav],[data-plan410],[data-c4="logout"],[data-demo402],[data-action="export-json"],[data-action="encrypted-export"],[data-action="export-csv"],[data-action="record-next-page"],[data-action="record-prev-page"],[data-action="reset-filters"],[data-action="record-open-day"],[data-action="v3327-tab"],[data-action="v3329-tab"],[data-action-change="payroll-month"],[data-action="v3324-export-summary"],[data-action="export-incentive-csv"],[data-action="v3316-service-csv"],[data-v3$="-csv"],[data-v3="report-print"],[data-v3-change="month"],[data-record-mode],[data-record-day],[data-record-month],[data-filter],#v3327Vehicle,[data-lang34]';
+ $('#view').querySelectorAll('button,input,select,textarea,a,[data-action],[data-v3]').forEach(el=>{
+ if(el.matches(allowed))return;
+ if(el.matches('button,a,[data-action],[data-v3]'))el.remove();else el.disabled=true
+ });
+}
+function tickPlan410(){
+ if(TEST_MODE||!opened4||!session401())return;
+ if(locked410===permitted410()||prior410!==label410()){
+ if(!permitted410()){$('#modalRoot').replaceChildren();if(view==='wash')view='subscription'}
+ if(view!=='wash')render()
+ }
+}
+setInterval(tickPlan410,15000);
+setInterval(()=>{if(!document.hidden)refresh410()},600000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tickPlan410();if(!sub410||now410()-sub410.checked>120000)refresh410()}});
+window.addEventListener('online',()=>refresh410());
+
 function demoPanel402(){
  return `<section class="panel tools34 demo402"><b>${t34('Demo Mode','डेमो मोड')}</b>
  <p>${t34('Practice with sample data. Changes disappear on refresh or exit. Nothing here syncs to your account.','सैंपल डेटा पर अभ्यास करें। रिफ्रेश या बाहर निकलने पर बदलाव मिटेंगे। डेमो का डेटा आपके खाते में सिंक नहीं होगा।')}</p>
@@ -8275,7 +8403,7 @@ function demoPanel402(){
 }
 function menu402(){
  const btn=(key,sym,text)=>'<button type="button" class="nav-button" '+key+'><span class="nav-icon">'+sym+'</span>'+text+'</button>';
- return (TEST_MODE?btn('data-demo402="exit"','↩',t34('Exit Demo','डेमो बंद करें'))+btn('data-demo402="reset"','↻',t34('Reset Demo Data','डेमो रीसेट करें')):btn('data-demo402="start"','▷',t34('Demo Mode','डेमो मोड')))+btn('data-c4="logout"','⇥',t34('Sign out','लॉग आउट'))
+ return (TEST_MODE?'':btn('data-nav="subscription"','✦',t34('Subscription','सब्सक्रिप्शन')))+(TEST_MODE?btn('data-demo402="exit"','↩',t34('Exit Demo','डेमो बंद करें'))+btn('data-demo402="reset"','↻',t34('Reset Demo Data','डेमो रीसेट करें')):btn('data-demo402="start"','▷',t34('Demo Mode','डेमो मोड')))+btn('data-c4="logout"','⇥',t34('Sign out','लॉग आउट'))
 }
 function demo402(){
  const s=v338DemoSeed();
@@ -8306,7 +8434,7 @@ document.addEventListener('click',async e=>{
  if(!action||!opened4||!session401())return;
  if(action==='start'&&!TEST_MODE){
  await queue401;
- if(saving4||fail401||seq401!==stored401||conflict4){alert(t34('Resolve or finish the current save before entering Demo.','डेमो से पहले रिकॉर्ड सेव होने दें या सिंक समस्या सुलझाएँ।'));return}
+ if(saving4||fail401||seq401!==stored401||conflict4||dirty4&&permitted410()&&navigator.onLine){alert(t34('Resolve or finish the current save before entering Demo.','डेमो से पहले रिकॉर्ड सेव होने दें या सिंक समस्या सुलझाएँ।'));return}
  if(!confirm(t34('Open sample records? Unsaved form fields will be cleared. Live records stay separate.','सैंपल रिकॉर्ड खोलें? अधूरे फॉर्म की जानकारी हट जाएगी। असली रिकॉर्ड अलग रहेंगे।')))return;
  location.assign('?mode=demo')
  }
@@ -8318,15 +8446,15 @@ function syncDetails402(){
 }
 
 function entry4(){if(TEST_MODE)return '';if(OWNER4)return `<section class="panel tools34"><b>WashHisab Cloud · Owner</b><p>${esc(user4.email)}<br>${meta4.business}</p>${syncDetails402()}<p>${t34('Use one device at a time. Keep this app open online until Synced.','एक समय में एक डिवाइस इस्तेमाल करें। सिंक पूरा होने तक ऐप ऑनलाइन खुला रखें।')}</p><div class="row34"><button class="btn" data-action="export-json">JSON Backup</button><button class="btn" data-action="encrypted-export">Encrypted backup</button><button class="btn" data-c4="logout">${t34('Sign out','लॉग आउट')}</button></div></section>`;
- return `<section class="panel tools34"><small>WASHHISAB CLOUD · 4.0.3</small><h2>${t34('Owner account','मालिक का खाता')}</h2><p>${t34('Your local records stay separate. Download a full backup to import on first login.','स्थानीय रिकॉर्ड अलग रहेंगे। पहले लॉगिन पर इम्पोर्ट के लिए पूरा बैकअप लें।')}</p><div class="row34"><a class="btn btn-primary" href="?owner=1">${t34('Open cloud','क्लाउड खोलें')} →</a><button class="btn" data-action="export-json">JSON Backup</button></div></section>`}
+ return `<section class="panel tools34"><small>WASHHISAB CLOUD · 4.1.0</small><h2>${t34('Owner account','मालिक का खाता')}</h2><p>${t34('Your local records stay separate. Download a full backup to import on first login.','स्थानीय रिकॉर्ड अलग रहेंगे। पहले लॉगिन पर इम्पोर्ट के लिए पूरा बैकअप लें।')}</p><div class="row34"><a class="btn btn-primary" href="?owner=1">${t34('Open cloud','क्लाउड खोलें')} →</a><button class="btn" data-action="export-json">JSON Backup</button></div></section>`}
 function notice4(e){if(e?.code==='auth/unauthorized-domain')return t34('Google login is not enabled for this site. Contact the owner: ','इस साइट पर लॉगिन के लिए मालिक से संपर्क करें · ')+location.hostname;if(e?.code==='auth/popup-blocked')return t34('Allow pop-ups for this site, then retry.','इस साइट पर पॉपअप की अनुमति देकर फिर कोशिश करें।');return e?.code==='permission-denied'?'Firestore access denied. Check rules and Google sign-in.':String(e?.message||e).slice(0,240)}
 function shell4(content){
- dialog34.innerHTML=`<div class="hero34"><img src="${icon34}" alt=""><div><b>WashHisab</b><small>v4.0.3</small></div></div><div class="box34 tools34">${content}<p role="alert" id="alert4"></p></div>`;
+ dialog34.innerHTML=`<div class="hero34"><img src="${icon34}" alt=""><div><b>WashHisab</b><small>v4.1.0</small></div></div><div class="box34 tools34">${content}<p role="alert" id="alert4"></p></div>`;
  dialog34.oncancel=e=>e.preventDefault();if(!dialog34.open)dialog34.showModal();dialog34.scrollTop=0
 }
 function login4(){
  let web=location.protocol==='https:'||['localhost','127.0.0.1'].includes(location.hostname);
- shell4(`<h2>${t34('Welcome to WashHisab','WashHisab में आपका स्वागत है')}</h2><p>${t34('Sign in to open your center. First visit? Set up your business after sign-in.','अपना सेंटर खोलने के लिए लॉगिन करें। पहली बार लॉगिन के बाद सेंटर का नाम भरें।')}</p>
+ shell4(`<h2>${t34('Welcome to WashHisab','WashHisab में आपका स्वागत है')}</h2><p>${t34('Sign in to open your center. New accounts get 14 days free, then ₹149/month or ₹1,199/year. No automatic charge.','Google से लॉगिन करें। नए खाते पर 14 दिन मुफ्त, फिर ₹149 प्रति माह या ₹1,199 प्रति वर्ष। अपने आप पैसे नहीं कटेंगे।')}</p>
  ${web?'<button class="btn btn-primary" data-c4="login">Continue with Google →</button>':'<p>Google Login के लिए HTTPS साइट खोलें।</p>'}
  <p>${t34('Use a trusted device and the same regular browser to stay signed in.','लॉगिन बनाए रखने के लिए अपने भरोसेमंद फोन पर उसी ब्राउज़र का सामान्य टैब इस्तेमाल करें।')}</p>
  ${legal35()}`)
@@ -8353,7 +8481,7 @@ async function read4(){if(TEST_MODE)throw Error('Demo only');
  return {meta,raw}
  })
 }
-async function write4(raw,base){if(TEST_MODE)throw Error('Demo only');
+async function write4(raw,base){if(TEST_MODE||!permitted410())throw Error('Active plan required');
  const parts=parts4(raw),business=base?.business||'WH-'+crypto.randomUUID().replaceAll('-','').slice(0,16).toUpperCase();
  const next={rev:(base?.rev||0)+1,count:parts.length,business};
  await WHsdk.runTransaction(fire4,async tx=>{
@@ -8364,7 +8492,7 @@ async function write4(raw,base){if(TEST_MODE)throw Error('Demo only');
  for(let i=parts.length;i<(base?.count||0);i++)tx.delete(block4(i));
  });return next
 }
-let disk401, seq401=0, stored401=0, fail401=false, queue401=Promise.resolve(), backoff401=1500, leaving401=false, release401;
+let lastGood410, disk401, seq401=0, stored401=0, fail401=false, queue401=Promise.resolve(), backoff401=1500, leaving401=false, release401;
 const valid401=u=>!!u?.uid&&u.emailVerified===true&&u.providerData?.some(p=>p.providerId==='google.com');
 function session401(){return !leaving401&&valid401(auth4?.currentUser)&&user4?.uid===auth4.currentUser.uid}
 function stop401(){
@@ -8413,7 +8541,7 @@ function transact401(mode,fn){
  })
 }
 function remember401(){if(TEST_MODE)return;
- const n=++seq401,uid=user4.uid,payload={raw:JSON.stringify(db),meta:{rev:meta4.rev,business:meta4.business,count:meta4.count},dirty:dirty4};
+ const n=++seq401,uid=user4.uid,payload={subscription:sub410,raw:lastGood410=JSON.stringify(db),meta:{rev:meta4.rev,business:meta4.business,count:meta4.count},dirty:dirty4};
  bar4();
  queue401=queue401.then(async()=>{
  if(user4?.uid!==uid)return;
@@ -8426,7 +8554,7 @@ function bar4(){
  if(TEST_MODE){line.querySelector('span').textContent=t34('Demo Mode · Sample data','डेमो · सैंपल डेटा');return}
  const pending=dirty4||seq401!==stored401||fail401;
  line.classList.toggle('pending',pending||!navigator.onLine||!!err4);
- const text=fail401?t34('Device save failed · Export JSON','फोन में सेव नहीं हुआ · JSON लें'):
+ const text=dirty4&&!permitted410()&&!fail401?t34('Unsynced · Back up in Settings','सिंक बाकी · बैकअप लें'):fail401?t34('Device save failed · Export JSON','फोन में सेव नहीं हुआ · JSON लें'):
  seq401!==stored401?t34('Saving on device…','फोन में सेव हो रहा है…'):
  conflict4?t34('Conflict · Keep JSON before reload','डेटा अलग है · पहले JSON लें'):
  !navigator.onLine?(dirty4?t34('Offline · Saved on device','ऑफलाइन · फोन पर सेव'):t34('Offline','ऑफलाइन')):
@@ -8437,11 +8565,11 @@ function bar4(){
  panel.querySelector('[data-c4=retry]').hidden=(!pending&&!err4)||saving4||conflict4;
  panel.querySelector('[data-c4=resolve]').hidden=!conflict4;}
 }
-function schedule4(){if(TEST_MODE)return;
+function schedule4(){if(TEST_MODE||!permitted410())return;
  if(!opened4||!session401())return;
  dirty4=true;remember401();clearTimeout(timer4);timer4=setTimeout(flush4,450)
 }
-async function flush4(){if(TEST_MODE)return;
+async function flush4(){if(TEST_MODE||!permitted410())return;
  if(!opened4||saving4||!dirty4||conflict4||!session401()||!navigator.onLine){bar4();return}
  saving4=true;err4='';bar4();
  let wait=450;
@@ -8462,12 +8590,12 @@ async function flush4(){if(TEST_MODE)return;
  }catch(e){
  err4=notice4(e);conflict4=err4.startsWith('CONFLICT');
  if(['permission-denied','unauthenticated'].includes(String(e.code).split('/').pop())){
- err4=t34('Cloud access failed · Settings','क्लाउड एक्सेस रुका · सेटिंग्स');wait=0;return
+ if(!busy410)verify410().then(tickPlan410);err4=t34('Cloud access failed · Settings','क्लाउड एक्सेस रुका · सेटिंग्स');wait=0;return
  }
  wait=backoff401;backoff401=Math.min(wait*2,60000)
  }finally{
  saving4=false;bar4();
- if(wait&&dirty4&&opened4&&!conflict4&&navigator.onLine){clearTimeout(timer4);timer4=setTimeout(flush4,wait)}
+ if(wait&&permitted410()&&dirty4&&opened4&&!conflict4&&navigator.onLine){clearTimeout(timer4);timer4=setTimeout(flush4,wait)}
  }
 }
 async function open401(user){
@@ -8476,6 +8604,9 @@ async function open401(user){
  user4=user;root4=WHsdk.doc(fire4,'washOwners',user.uid);
  await device401();
  let cached=await transact401('readonly',(s,k)=>s.get(k));
+ if(!session401())return;
+ restore410(cached);
+ if(navigator.onLine)await verify410();
  if(!session401())return;
  if(cached?.dirty){enter4(cached);if(navigator.onLine)flush4();return}
  if(!navigator.onLine){
@@ -8488,7 +8619,7 @@ async function open401(user){
  throw e
  }
  if(!session401())return;
- if(row)enter4(row);else if(!cached)onboarding4();else throw Error('Cloud record missing. Check your account before continuing.')
+ if(row)enter4(row);else if(!cached){if(permitted410())onboarding4();else blockedSetup410();}else throw Error('Cloud record missing. Check your account before continuing.')
 }
 function enter4(row){
  if(!session401())return;
@@ -8520,7 +8651,7 @@ async function start401(){
 function onboarding4(){
  shell4(`<small>${esc(user4.email)}</small><h2>${t34('Create business','सेंटर बनाएँ')}</h2>
  <p>${t34('Start empty or choose your own full JSON backup. Local PIN stays on the phone.','खाली शुरुआत करें या अपना पूरा JSON बैकअप चुनें। फोन का PIN ट्रांसफर नहीं होगा।')}</p>
- <label>Business name / सेंटर का नाम<input id="name4" maxlength="70" value="Washing Center"></label>
+ <p>${label410()} · ${date410(sub410.end)}</p><label>Business name / सेंटर का नाम<input id="name4" maxlength="70" value="Washing Center"></label>
  <label>Import existing business · JSON<input type="file" id="file4" accept=".json,application/json"></label>
  <p id="summary4"></p><button class="btn btn-primary" data-c4="create">${t34('Confirm & upload','पुष्टि करके अपलोड करें')}</button>
  <button class="btn" data-c4="logout">Sign out</button>`)
@@ -8548,7 +8679,7 @@ document.addEventListener('click',async e=>{
  }
  if(action==='create'){
  if(!session401())return;
- if($('#file4').files.length&&!import4)throw Error('Select a valid backup.');
+ if(!permitted410())return blockedSetup410();if($('#file4').files.length&&!import4)throw Error('Select a valid backup.');
  const name=$('#name4').value.trim();if(name.length<2)throw Error('Enter business name');
  const d=import4||ensureReceiptNumbers(blank());d.settings.businessName=name;
  const raw=JSON.stringify(clean4(d));

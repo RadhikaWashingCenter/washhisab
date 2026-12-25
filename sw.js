@@ -1,5 +1,5 @@
-/* WashHisab v4.1.0 - minimal offline shell cache. */
-const CACHE = 'washhisab-site-shell-v4.1.0-auth';
+/* WashHisab v4.1.1 - minimal offline shell cache. */
+const CACHE = 'washhisab-site-shell-v4.1.1-auth';
 const ASSETS = ['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));

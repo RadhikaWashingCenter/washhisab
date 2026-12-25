@@ -300,7 +300,7 @@
 .v3335-wash-note b{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;line-height:1.5}
 .v3335-note-hint{font-size:11px;color:#8a6600;font-weight:650;line-height:1.3}
 .v3335-advance-note{display:block;margin-top:6px;padding:7px 9px;border-left:3px solid #e7c21b;background:#fff9df;color:#3f4550;border-radius:5px;line-height:1.45;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:340px}
-/* v4.1.0 — show private saved transaction notes without adding table columns. */
+/* v4.1.1 — show private saved transaction notes without adding table columns. */
 .v3336-history-note{display:block;max-width:340px;min-width:0;margin-top:6px;padding:6px 9px;border-left:3px solid #e8bf27;border-radius:5px;background:#fff9e5;color:#3b4350;font-size:12px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 .v3336-history-note strong{font-weight:700;color:#495264}
 </style>
@@ -4077,7 +4077,7 @@ SPDX-License-Identifier: Apache-2.0
 </style>
 <body class="wait34">
 <div class="app">
-<aside class="sidebar"><div class="brand"><div class="brand-mark" id="v3332BrandMark">W</div><div class="brand-name" id="v3331BusinessSide">Washing Center</div></div><div><div class="small-label">OPERATIONS</div><nav class="nav-group" id="sideNav"></nav></div><div class="side-bottom">WashHisab · 4.1.0</div></aside>
+<aside class="sidebar"><div class="brand"><div class="brand-mark" id="v3332BrandMark">W</div><div class="brand-name" id="v3331BusinessSide">Washing Center</div></div><div><div class="small-label">OPERATIONS</div><nav class="nav-group" id="sideNav"></nav></div><div class="side-bottom">WashHisab · 4.1.1</div></aside>
 <section class="workspace"><header class="topbar"><div><div class="top-title" id="v3331BusinessHeader">Washing <span style="color:#d52c25">Center</span></div><div class="top-sub"><div id="bar4" role="status"><i></i><span></span></div></div></div><div class="top-actions"><button class="btn" id="exit402" data-demo402="exit">Exit Demo</button><button class="btn btn-primary" data-nav="wash">＋ New Wash</button><button class="btn mobile-only" data-action="more">☰</button></div></header><main class="main" id="view"></main></section>
 </div><nav class="mobile-nav" id="mobileNav"></nav><div id="modalRoot"></div><div id="toastRoot"></div><div id="receiptPrint" class="receipt"></div><div id="v338ModeBanner" aria-live="polite"></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -5519,7 +5519,7 @@ function updateCustomIncentivePreview(){if(!draft||draft.category!=='custom')ret
 
 // v3.3.31: Owner-editable display name, stored only in existing app settings.
 // Identity and Drive filenames remain stable for backward-compatible syncing.
-const V3331_APP_VERSION='v4.1.0';
+const V3331_APP_VERSION='v4.1.1';
 const V3331_DEFAULT_BUSINESS_NAME='Washing Center';
 function v3331BusinessName(){
  const value=db?.settings?.businessName;
@@ -7782,7 +7782,7 @@ const dialog34=document.createElement('dialog');dialog34.id='start34';document.b
 let step34='',temp34='';
 function show34(step){
  step34=step;temp34=logo34();let s=db.settings;
- dialog34.innerHTML='<div class="hero34"><img alt="" src="'+icon34+'"><div><b>WashHisab</b><small>RADHIKA DIGITAL APPS · 4.1.0</small></div></div><div class="box34">'+(step==='welcome'?
+ dialog34.innerHTML='<div class="hero34"><img alt="" src="'+icon34+'"><div><b>WashHisab</b><small>RADHIKA DIGITAL APPS · 4.1.1</small></div></div><div class="box34">'+(step==='welcome'?
  `<label>Language / भाषा ${language34()}</label><h2>${t34('Welcome','आपका स्वागत है')}</h2><p>${t34('Track every wash, daily collection and staff payout in one place.','हर वॉश, दिन की कमाई और कर्मचारियों के भुगतान का हिसाब एक जगह रखें।')}</p>
  <button class="btn btn-primary" data-do34="setup">${t34('Set up my center →','अपना सेंटर सेट करें →')}</button>
  <a class="btn" href="?mode=demo">${t34('Try with sample records','सैंपल रिकॉर्ड से डेमो देखें')}</a>
@@ -7823,8 +7823,8 @@ function write35(k,v){try{localStorage.setItem(KEY+'_'+k,v);return true}catch{to
 let guide35=TEST_MODE?'':read35('guide'),support34=read35('support').replace(/\D/g,'').slice(0,15);
 function legal35(){return `<div class="legal35"><details><summary>${t34('Privacy policy','गोपनीयता नीति')}</summary>
 <p>${t34('Google sign-in is required. A verified session and an account-specific copy are kept on this device so you can reopen offline. Records sync to Cloud Firestore in the WashHisab Firebase project. Project administrators can access the data. Sign out on shared devices. Pending edits remain on this device until synced. Contact the administrator for deletion.','Google लॉगिन ज़रूरी है। ऑफलाइन काम के लिए इस डिवाइस पर सत्र और खाते के रिकॉर्ड रहते हैं। डेटा WashHisab के Cloud Firestore में सिंक होता है। प्रोजेक्ट व्यवस्थापक डेटा देख सकते हैं। साझा फोन पर लॉग आउट करें। सिंक बाकी होने पर बदलाव इसी फोन पर रहते हैं। डेटा हटाने के लिए व्यवस्थापक से संपर्क करें।')}</p>
-<p>${t34('WashHisab by Radhika Digital Apps · v4.1.0. Your center controls the records entered here. Names, phone numbers, vehicle IDs, addresses and notes help manage services. Payments, attendance and wages are used for reports and staff accounts. Only enter details needed for these tasks.','WashHisab · Radhika Digital Apps · v4.1.0। सेंटर अपने रिकॉर्ड संभालता है। नाम, फोन, पता, गाड़ी नंबर और नोट्स का इस्तेमाल सेवाओं के लिए होता है। भुगतान, हाज़िरी और वेतन से रिपोर्ट और कर्मचारी हिसाब बनते हैं। ज़रूरी जानकारी ही दर्ज करें।')}</p>
-<p>${t34('WashHisab stores your trial and plan dates with your account. A plan request sends your email and selection to the project owner. After expiry you can view and back up records.','WashHisab आपके खाते में ट्रायल और प्लान की तारीखें सेव करता है। प्लान की रिक्वेस्ट पर ईमेल और चुना हुआ प्लान मालिक को मिलता है। अवधि के बाद रिकॉर्ड देखना और बैकअप लेना जारी रहेगा।')}</p><p>${t34('Protect exported backups. Clearing browser data can erase pending changes. WhatsApp receives text when opening a sharing link. The camera or gallery is used for plate entry when selected.','बैकअप सुरक्षित रखें। ब्राउज़र डेटा हटाने से बिना सिंक के बदलाव मिट सकते हैं। शेयर लिंक खोलने पर WhatsApp को संदेश मिलता है। गाड़ी नंबर के लिए चुनी फोटो इस्तेमाल होती है।')}</p>
+<p>${t34('WashHisab by Radhika Digital Apps · v4.1.1. Your center controls the records entered here. Names, phone numbers, vehicle IDs, addresses and notes help manage services. Payments, attendance and wages are used for reports and staff accounts. Only enter details needed for these tasks.','WashHisab · Radhika Digital Apps · v4.1.1। सेंटर अपने रिकॉर्ड संभालता है। नाम, फोन, पता, गाड़ी नंबर और नोट्स का इस्तेमाल सेवाओं के लिए होता है। भुगतान, हाज़िरी और वेतन से रिपोर्ट और कर्मचारी हिसाब बनते हैं। ज़रूरी जानकारी ही दर्ज करें।')}</p>
+<p>${t34('Your trial and plan dates are stored with your account. Checkout shares your email and order with Razorpay. Verified order details and payment references are saved in Firestore. You can view and export records after expiry.','आपके खाते में ट्रायल और प्लान की तारीखें सेव होती हैं। पेमेंट के समय ईमेल और ऑर्डर Razorpay को भेजे जाते हैं। ऑर्डर और भुगतान संदर्भ Firestore में सेव होते हैं। अवधि के बाद रिकॉर्ड और बैकअप उपलब्ध रहेंगे।')}</p><p>${t34('Protect exported backups. Clearing browser data can erase pending changes. WhatsApp receives text when opening a sharing link. The camera or gallery is used for plate entry when selected.','बैकअप सुरक्षित रखें। ब्राउज़र डेटा हटाने से बिना सिंक के बदलाव मिट सकते हैं। शेयर लिंक खोलने पर WhatsApp को संदेश मिलता है। गाड़ी नंबर के लिए चुनी फोटो इस्तेमाल होती है।')}</p>
 <p>${t34('Ask the center owner for access, corrections, deletion or to withdraw permission. For app questions use Settings → Help.','रिकॉर्ड देखने, सुधारने, हटाने या अनुमति वापस लेने के लिए सेंटर मालिक से संपर्क करें। ऐप संबंधी सवाल के लिए सेटिंग्स में सहायता खोलें।')}</p></details>
 <details><summary>${t34('Terms & conditions','नियम और शर्तें')}</summary><p>${t34('Use WashHisab only for authorized business records. Explain data use and obtain necessary permissions. Protect your device and keep regular backups. Verify entries, wage rules, reports and balances before settling payments. Recording a payment does not transfer funds. Demo records are fictional. External services have their own terms. Contact support for problems.','केवल अधिकृत व्यावसायिक रिकॉर्ड रखें। डेटा का उपयोग समझाएँ और ज़रूरी अनुमति लें। डिवाइस सुरक्षित रखें और नियमित बैकअप लें। भुगतान से पहले एंट्री, वेतन नियम, रिपोर्ट और बकाया जाँचें। भुगतान दर्ज करने से पैसे ट्रांसफर नहीं होते। डेमो काल्पनिक है। अन्य सेवाओं की अपनी शर्तें हैं। समस्या पर सहायता लें।')}</p></details></div>`}
 function pref35(){const days=read35('days','7');return `<details><summary>${t34('Backup reminders','बैकअप रिमाइंडर')}</summary><label>${t34('Show on Home','होम पर दिखाएँ')}<select id="days35">${[1,7,30,0].map((n,i)=>'<option value="'+n+'" '+(String(n)===days?'selected':'')+'>'+t34(['Daily','Every 7 days','Every 30 days','Off'][i],['रोज़','हर 7 दिन','हर 30 दिन','बंद'][i])+'</option>').join('')}</select></label><p>${backupText35()}</p><button class="btn" data-flow="confirm">${t34('Confirm saved backup','बैकअप सेव होने की पुष्टि करें')}</button></details>
@@ -7861,7 +7861,7 @@ document.addEventListener('click',e=>{
  }
 });
 
-function tools34(){if(OWNER4)return '<section class="panel tools34"><label>Language / भाषा '+language34()+'</label>'+legal35()+'</section>';return `<section class="panel tools34"><span class="tiny34">WashHisab · 4.1.0</span>
+function tools34(){if(OWNER4)return '<section class="panel tools34"><label>Language / भाषा '+language34()+'</label>'+legal35()+'</section>';return `<section class="panel tools34"><span class="tiny34">WashHisab · 4.1.1</span>
 <label>Language / भाषा ${language34()}</label><div class="grid34">
 <button class="btn" data-do34="pin">PIN · ${db.settings.pinHash?t34('On','चालू'):t34('Off','बंद')}</button>
 <button class="btn" data-do34="backup">${t34('Backup','बैकअप')}</button><button class="btn" data-do34="about">${t34('About app','ऐप के बारे में')}</button></div>
@@ -7883,7 +7883,7 @@ document.addEventListener('click',async e=>{
  if(['send','help','copy'].includes(act)){
  const msg=act==='help'?t34('I need help with the app.','मुझे ऐप में मदद चाहिए।'):$('#note34').value.trim();
  if(!msg)return $('#note34').focus();
- let body='WashHisab v4.1.0 · '+(act==='help'?'Support':$('#kind34').value)+'\n'+msg;
+ let body='WashHisab v4.1.1 · '+(act==='help'?'Support':$('#kind34').value)+'\n'+msg;
  if(act==='copy'){try{await navigator.clipboard.writeText(body);toast(t34('Copied','कॉपी हुआ'))}catch{prompt('Copy',body)}}else window.open('https://wa.me/'+support34+'?text='+encodeURIComponent(body),'_blank','noopener,noreferrer')
  }
 });
@@ -8067,7 +8067,7 @@ Inactive|निष्क्रिय
 Left|काम छोड़ दिया
 Save Changes|बदलाव सेव करें
 Edit Wash Record|वॉश रिकॉर्ड बदलें
-WashHisab · 4.1.0|रिकॉर्ड इसी फोन पर रहते हैं। नियमित बैकअप लें।
+WashHisab · 4.1.1|रिकॉर्ड इसी फोन पर रहते हैं। नियमित बैकअप लें।
 Dashboard|डैशबोर्ड
 Home|होम
 New Wash|नया वॉश
@@ -8328,7 +8328,7 @@ async function verify410(){
  }catch(e){
  const denied=['permission-denied','unauthenticated'].includes(String(e.code).split('/').pop());
  if(denied)sub410=null;
- problem410=denied?t34('Subscription access denied. Ask the owner to publish v4.1.0 Firestore rules.','प्लान की अनुमति नहीं मिली। मालिक से v4.1.0 के Firestore Rules पब्लिश करवाएँ।'):t34('Could not check the plan. Reconnect and retry.','प्लान की जाँच नहीं हुई। इंटरनेट जोड़कर फिर कोशिश करें।');
+ problem410=denied?t34('Subscription access denied. Ask the owner to publish v4.1.1 Firestore rules.','प्लान की अनुमति नहीं मिली। मालिक से v4.1.1 के Firestore Rules पब्लिश करवाएँ।'):t34('Could not check the plan. Reconnect and retry.','प्लान की जाँच नहीं हुई। इंटरनेट जोड़कर फिर कोशिश करें।');
  }finally{busy410=null}
  })();
  return busy410
@@ -8345,10 +8345,81 @@ function subscription410(){
  (s?'<p>'+t34('Trial started','ट्रायल शुरू')+' · '+date410(s.start)+'<br>'+t34('Access ends','समाप्ति')+' · '+date410(s.end)+'</p>':'')+
  (!permitted410()?'<p class="warn410">'+t34('View records, reports and backups. New changes and cloud uploads need an active plan.','रिकॉर्ड, रिपोर्ट और बैकअप उपलब्ध हैं। बदलाव और क्लाउड अपलोड के लिए एक्टिव प्लान चाहिए।')+'</p>':'')+
  (problem410?'<p role="alert">'+esc(problem410)+'</p>':'')+
- (s?.request?'<p role="status">'+t34('Request submitted','रिक्वेस्ट भेजी गई')+' · '+name410(s.request)+'<br>'+date410(s.requested)+'</p>':'')+
- '<button class="btn" data-plan410="check">'+t34('Refresh status','स्थिति जाँचें')+'</button><h3>'+t34('Upgrade to Premium','प्रीमियम लें')+'</h3><p>'+t34('One 14-day trial per Google account. Both plans include all features. Send your email and plan choice to the owner. No charge or automatic renewal here. Activation follows payment confirmation.','एक Google खाते पर एक बार 14 दिन का ट्रायल। दोनों प्लान में सभी सुविधाएँ हैं। ईमेल और प्लान मालिक को भेजें। यहाँ भुगतान या ऑटो रिन्यू नहीं होगा। भुगतान की पुष्टि के बाद प्लान चालू होगा।')+'</p>'+
- ['monthly','yearly'].map(k=>'<div class="choice410"><div><b>'+name410(k)+'</b><strong>'+(k==='monthly'?'₹149':'₹1,199')+'</strong>'+(k==='yearly'?'<small>'+t34('Save ₹589 a year','सालाना ₹589 की बचत')+'</small>':'')+'</div><button class="btn btn-primary" data-plan410="'+k+'" '+(!s||s.request===k?'disabled':'')+'>'+(s?.request===k?t34('Requested','भेज दिया'):t34('Request','अनुरोध'))+'</button></div>').join('')+
- '<p id="result410" role="status"></p></section>'
+ '<button class="btn" data-plan410="check">'+t34('Refresh status','स्थिति जाँचें')+'</button><h3>'+t34('Upgrade to Premium','प्रीमियम लें')+'</h3><p>'+t34('Pay once with Razorpay. Your plan starts after your remaining trial or paid time. No automatic renewal.','Razorpay से एक बार भुगतान करें। बचा हुआ ट्रायल या प्लान खत्म होने पर नई अवधि शुरू होगी। ऑटो रिन्यू नहीं होगा।')+'</p><p id="result410" role="status" style="font-weight:700;color:#805112">'+esc(message411)+'</p>'+
+ ['monthly','yearly'].map(k=>'<div class="choice410"><div><b>'+name410(k)+'</b><strong>'+(k==='monthly'?'₹149':'₹1,199')+'</strong>'+(k==='yearly'?'<small>'+t34('Save ₹589 a year','सालाना ₹589 की बचत')+'</small>':'')+'</div><button class="btn btn-primary" data-plan410="'+k+'" '+(!s||paying411?'disabled':'')+'>'+t34('Pay now','भुगतान करें')+'</button></div>').join('')+'</section>'
+}
+let paying411=false,message411='';
+const endpoint411='https://asia-south1-washhisab-75a47.cloudfunctions.net/washBilling';
+function messagePay411(text){
+ message411=text;
+ const el=document.getElementById('result410');if(el)el.textContent=text;else if(text)toast(text)
+}
+function busy411(flag){
+ paying411=flag;document.querySelectorAll('[data-plan410="monthly"],[data-plan410="yearly"]').forEach(b=>b.disabled=flag||!sub410)
+}
+async function billing411(path,data,uid){
+ if(!session401()||uid!==user4.uid||TEST_MODE)throw Error('account');
+ const token=await auth4.currentUser.getIdToken();
+ const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),35000);
+ try{
+ const res=await fetch(endpoint411+'/'+path,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(data),signal:ctrl.signal,redirect:'error',cache:'no-store'});
+ if(!res.ok)throw Error('http'+res.status);
+ const value=await res.json();if(!session401()||user4.uid!==uid)throw Error('account');return value
+ }finally{clearTimeout(timeout)}
+}
+function load411(){
+ if(window.Razorpay)return Promise.resolve();
+ return new Promise((ok,no)=>{
+ const el=document.createElement('script');el.src='https://checkout.razorpay.com/v1/checkout.js';el.async=true;
+ const t=setTimeout(()=>{el.remove();no(Error('timeout'))},20000);
+ el.onload=()=>{clearTimeout(t);window.Razorpay?ok():no(Error('sdk'))};el.onerror=()=>{clearTimeout(t);el.remove();no(Error('sdk'))};document.head.appendChild(el)
+ })
+}
+async function complete411(result,order,uid){
+ const pending=t34('Checking payment. If debited, do not pay again. Use Refresh status.','भुगतान की जाँच जारी है। पैसे कटे हों तो दोबारा भुगतान न करें। स्थिति जाँचें।');
+ messagePay411(pending);
+ try{
+ if(result.razorpay_order_id!==order.orderId)throw Error('order');
+ for(const delay of [0,2500,5500,10000]){
+ if(delay)await new Promise(r=>setTimeout(r,delay));
+ const state=(await billing411('verify',{razorpay_order_id:order.orderId,razorpay_payment_id:result.razorpay_payment_id,razorpay_signature:result.razorpay_signature},uid)).state;
+ if(state==='tested'){messagePay411(t34('Test payment verified. Live Premium remains unchanged.','टेस्ट सफल। असली प्रीमियम में कोई बदलाव नहीं हुआ।'));return}
+ if(state==='paid'){
+ if(!opened4)return location.reload();
+ if(busy410)await busy410;
+ await refresh410();
+ messagePay411(problem410?t34('Payment verified. Refresh status when connected.','भुगतान सफल। इंटरनेट आने पर स्थिति जाँचें।'):t34('Payment verified · Premium activated','भुगतान सफल · प्रीमियम चालू'));
+ return
+ }
+ }
+ }catch{}
+ if(session401()&&uid===user4.uid)messagePay411(pending+' '+String(result.razorpay_payment_id||order.orderId))
+}
+async function checkout411(plan){
+ if(paying411||!session401()||!sub410||TEST_MODE||!['monthly','yearly'].includes(plan))return;
+ const uid=user4.uid,wasDialog=dialog34.open;
+ let finished=false;
+ function finish(){
+ busy411(false);
+ if(wasDialog&&!opened4&&session401()&&!dialog34.open)blockedSetup410()
+ }
+ busy411(true);messagePay411(t34('Opening checkout…','पेमेंट खुल रहा है…'));
+ try{
+ const order=await billing411('order',{plan},uid);
+ if(order.plan!==plan||order.amount!==(plan==='monthly'?14900:119900)||order.currency!=='INR')throw Error('price');
+ await load411();
+ if(!session401()||uid!==user4.uid)throw Error('account');
+ const checkout=new window.Razorpay({
+ key:order.key,order_id:order.orderId,amount:order.amount,currency:'INR',name:'WashHisab',
+ description:(order.live?'':'TEST · ')+name410(plan)+' Premium',prefill:{email:user4.email},theme:{color:'#FFD21A'},
+ handler:async result=>{if(finished)return;finished=true;try{await complete411(result,order,uid)}finally{finish()}},
+ modal:{ondismiss:()=>{if(finished)return;finished=true;messagePay411(t34('Checkout closed. If debited, refresh status before trying again.','पेमेंट विंडो बंद हुई। पैसे कटे हों तो पहले स्थिति जाँचें।'));finish()}}
+ });
+ messagePay411(order.live?'':t34('Test Mode · No live activation','टेस्ट मोड · असली प्रीमियम चालू नहीं होगा'));
+ if(wasDialog)dialog34.close();checkout.open()
+ }catch(e){
+ messagePay411(e.message==='http429'?t34('Wait 10 seconds and retry.','10 सेकंड बाद फिर कोशिश करें।'):t34('Checkout unavailable. Check your connection or contact the app owner for payment setup.','पेमेंट नहीं खुला। इंटरनेट जाँचें या ऐप मालिक से पेमेंट सेटअप के लिए संपर्क करें।'));finish()
+ }
 }
 async function refresh410(force=false){
  if(TEST_MODE||!session401()||!navigator.onLine||!opened4||busy410)return;
@@ -8365,14 +8436,7 @@ document.addEventListener('click',async e=>{
  if(!navigator.onLine){alert(t34('Connect to the internet first.','पहले इंटरनेट जोड़ें।'));return}
  const k=b.dataset.plan410;
  if(k==='check'){if(!opened4)return location.reload();return refresh410(true)}
- if(!['monthly','yearly'].includes(k)||!sub410||!confirm(name410(k)+' · '+(k==='monthly'?'₹149':'₹1,199')+'\n'+t34('Send a plan request with your email? No payment is taken.','ईमेल के साथ रिक्वेस्ट भेजें? अभी भुगतान नहीं होगा।')+'\n'+user4.email))return;
- b.disabled=true;
- try{
- const ref=ref410();
- await WHsdk.runTransaction(fire4,async tx=>{tx.update(ref,{requestedPlan:k,requestedAt:WHsdk.serverTimestamp(),contactEmail:user4.email})});
- sub410.request=k;sub410.requested=now410();
- if(opened4){remember401();render()}else blockedSetup410();
- }catch(e){b.disabled=false;alert(t34('Request not sent. Check your connection and retry after one minute.','रिक्वेस्ट नहीं गई। इंटरनेट जाँचें और एक मिनट बाद फिर कोशिश करें।'))}
+ await checkout411(k)
 });
 function blockedSetup410(){shell4(subscription410()+'<button class="btn" data-c4="logout">Sign out</button>')}
 function restrict410(){
@@ -8446,10 +8510,10 @@ function syncDetails402(){
 }
 
 function entry4(){if(TEST_MODE)return '';if(OWNER4)return `<section class="panel tools34"><b>WashHisab Cloud · Owner</b><p>${esc(user4.email)}<br>${meta4.business}</p>${syncDetails402()}<p>${t34('Use one device at a time. Keep this app open online until Synced.','एक समय में एक डिवाइस इस्तेमाल करें। सिंक पूरा होने तक ऐप ऑनलाइन खुला रखें।')}</p><div class="row34"><button class="btn" data-action="export-json">JSON Backup</button><button class="btn" data-action="encrypted-export">Encrypted backup</button><button class="btn" data-c4="logout">${t34('Sign out','लॉग आउट')}</button></div></section>`;
- return `<section class="panel tools34"><small>WASHHISAB CLOUD · 4.1.0</small><h2>${t34('Owner account','मालिक का खाता')}</h2><p>${t34('Your local records stay separate. Download a full backup to import on first login.','स्थानीय रिकॉर्ड अलग रहेंगे। पहले लॉगिन पर इम्पोर्ट के लिए पूरा बैकअप लें।')}</p><div class="row34"><a class="btn btn-primary" href="?owner=1">${t34('Open cloud','क्लाउड खोलें')} →</a><button class="btn" data-action="export-json">JSON Backup</button></div></section>`}
+ return `<section class="panel tools34"><small>WASHHISAB CLOUD · 4.1.1</small><h2>${t34('Owner account','मालिक का खाता')}</h2><p>${t34('Your local records stay separate. Download a full backup to import on first login.','स्थानीय रिकॉर्ड अलग रहेंगे। पहले लॉगिन पर इम्पोर्ट के लिए पूरा बैकअप लें।')}</p><div class="row34"><a class="btn btn-primary" href="?owner=1">${t34('Open cloud','क्लाउड खोलें')} →</a><button class="btn" data-action="export-json">JSON Backup</button></div></section>`}
 function notice4(e){if(e?.code==='auth/unauthorized-domain')return t34('Google login is not enabled for this site. Contact the owner: ','इस साइट पर लॉगिन के लिए मालिक से संपर्क करें · ')+location.hostname;if(e?.code==='auth/popup-blocked')return t34('Allow pop-ups for this site, then retry.','इस साइट पर पॉपअप की अनुमति देकर फिर कोशिश करें।');return e?.code==='permission-denied'?'Firestore access denied. Check rules and Google sign-in.':String(e?.message||e).slice(0,240)}
 function shell4(content){
- dialog34.innerHTML=`<div class="hero34"><img src="${icon34}" alt=""><div><b>WashHisab</b><small>v4.1.0</small></div></div><div class="box34 tools34">${content}<p role="alert" id="alert4"></p></div>`;
+ dialog34.innerHTML=`<div class="hero34"><img src="${icon34}" alt=""><div><b>WashHisab</b><small>v4.1.1</small></div></div><div class="box34 tools34">${content}<p role="alert" id="alert4"></p></div>`;
  dialog34.oncancel=e=>e.preventDefault();if(!dialog34.open)dialog34.showModal();dialog34.scrollTop=0
 }
 function login4(){
